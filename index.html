@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="./style.css" />
+  <title>Auth Forms</title>
+</head>
+
+<body>
+
+    <div class="slider-wrapper">
+      <div class="carousel">
+          <div class="slide s1" id="s1">1</div>
+          <div class="slide s2" id="s2">2</div>
+          <div class="slide s3" id="s3">3</div>
+          <div class="slide s4" id="s4">4</div>
+      </div>
+
+      <div class="slider-nav"></div>
+
+  </div>
+
+  <script>
+    const carousel = document.querySelector('.carousel');
+    const slides = document.querySelectorAll('.slide');
+    let currentIndex = 0;
+
+    function showNextSlide() {
+      currentIndex++;
+      
+      // اگر به اسلاید آخر رسیدیم، برگرد به اول
+      if (currentIndex >= slides.length) {
+        currentIndex = 0;
+      }
+
+      const slideWidth = slides[0].clientWidth;
+      carousel.scrollTo({
+        left: slideWidth * currentIndex,
+        behavior: 'smooth'
+      });
+    }
+
+    // اجرای تابع هر ۱۰۰۰ میلی‌ثانیه (۱ ثانیه)
+    let autoPlayInterval = setInterval(showNextSlide, 2000);
+
+    // توقف خودکار وقتی کاربر خودش شروع به اسکرول می‌کند (اختیاری اما پیشنهادی)
+    carousel.addEventListener('mouseenter', () => clearInterval(autoPlayInterval));
+    carousel.addEventListener('mouseleave', () => {
+      autoPlayInterval = setInterval(showNextSlide, 2000);
+    });
+  </script>
+</body>
+</html>
